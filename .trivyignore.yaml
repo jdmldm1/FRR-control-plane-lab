@@ -1,0 +1,63 @@
+# Disposable kind network lab: FRR, fault injection (tc netem) and iperf need privileged host networking,
+# root and writable filesystems, and run without quotas on one machine.
+misconfigurations:
+  - id: KSV-0001
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0003
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0004
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0009
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0011
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0012
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0014
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0015
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0016
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0017
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0018
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0020
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0021
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0023
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0030
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0104
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0105
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0106
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0118
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.
+  - id: KSV-0125
+    paths: [k8s/10-frr-daemonset.yaml, k8s/30-traffic.yaml]
+    statement: Disposable local network lab; see the comment at the top of this file.

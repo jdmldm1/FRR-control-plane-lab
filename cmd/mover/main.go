@@ -125,7 +125,7 @@ func clearNetem(ifaces map[string]string) {
 	for _, l := range labLinks {
 		for _, n := range []string{l.a, l.b} {
 			if dev, err := iface(ifaces, n, l.subnet); err == nil {
-				exec.Command("docker", "exec", n, "tc", "qdisc", "del", "dev", dev, "root").Run()
+				_ = exec.Command("docker", "exec", n, "tc", "qdisc", "del", "dev", dev, "root").Run() // #nosec G204 -- node and device come from the labLinks table
 			}
 		}
 	}
@@ -137,7 +137,7 @@ func iface(cache map[string]string, node, subnet string) (string, error) {
 	if d, ok := cache[key]; ok {
 		return d, nil
 	}
-	out, err := exec.Command("docker", "exec", node, "sh", "-c",
+	out, err := exec.Command("docker", "exec", node, "sh", "-c", // #nosec G204 -- node and subnet come from the labLinks table
 		fmt.Sprintf(`ip -o -4 addr show | awk '$4 ~ /^10\.10\.%s\./ {print $2; exit}'`, subnet)).Output()
 	if err != nil {
 		return "", err
@@ -160,7 +160,7 @@ func setNetem(cache map[string]string, node, subnet string, imp impairment) erro
 	if imp.lossPct > 0 {
 		args = append(args, "loss", fmt.Sprintf("%.0f%%", imp.lossPct))
 	}
-	if out, err := exec.Command("docker", args...).CombinedOutput(); err != nil {
+	if out, err := exec.Command("docker", args...).CombinedOutput(); err != nil { // #nosec G204 -- arguments built from the labLinks table
 		return fmt.Errorf("%v: %s", err, out)
 	}
 	return nil

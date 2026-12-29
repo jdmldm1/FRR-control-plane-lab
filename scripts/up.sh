@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/lib.sh"
-cd "$ROOT"
+cd "$ROOT" || exit
 
-if ! kind get clusters | grep -qx "$CLUSTER"; then
+if ! grep -qx "$CLUSTER" < <(kind get clusters); then
   kind create cluster --config kind/cluster.yaml
 fi
 
@@ -18,7 +18,7 @@ link() { # name subnet nodeX idxX nodeY idxY
       --subnet "fd00:10:$sn::/64" --gateway "fd00:10:$sn::fe" "$net" >/dev/null
   for pair in "$3:$4" "$5:$6"; do
     local n=${pair%%:*} i=${pair##*:}
-    docker network inspect "$net" -f '{{range .Containers}}{{.Name}} {{end}}' | grep -qw "$n" ||
+    grep -qw "$n" < <(docker network inspect "$net" -f '{{range .Containers}}{{.Name}} {{end}}') ||
       docker network connect --ip "10.10.$sn.$i" --ip6 "fd00:10:$sn::$i" "$net" "$n"
   done
 }

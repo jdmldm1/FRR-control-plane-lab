@@ -10,12 +10,17 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with: { go-version-file: go.mod }
       - run: go vet ./... && go test ./...
       - name: Shell scripts parse
@@ -31,20 +36,23 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: ${{ github.repository_owner }}/FRR-control-plane
           token: ${{ secrets.CONTROL_PLANE_TOKEN }}
+          persist-credentials: false
           path: control-plane
-      - uses: helm/kind-action@v1
+      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376  # v1.15.2
         with: { install_only: true }
       - run: scripts/up.sh
         env: { CONTROL_PLANE_DIR: control-plane }
       - name: Every node's dashboard sees the three other routers
         run: |
           for p in 8081 8082 8083 8084; do
-            for i in $(seq 1 60); do
+            for _ in $(seq 1 60); do
               n=$(curl -s localhost:$p/api/v1/reachability | jq '[.rows[] | select(.reachable)] | length')
               [ "$n" -ge 3 ] && break
               sleep 2

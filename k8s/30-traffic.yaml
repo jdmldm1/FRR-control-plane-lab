@@ -10,15 +10,18 @@ spec:
   template:
     metadata:
       labels: { app: iperf }
+    # nosemgrep: yaml.kubernetes.security.run-as-non-root.run-as-non-root - disposable network lab (see .trivyignore.yaml)
     spec:
+      # nosemgrep: yaml.kubernetes.security.hostnetwork-pod.hostnetwork-pod - disposable network lab (see .trivyignore.yaml)
       hostNetwork: true
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
           effect: NoSchedule
       containers:
+        # nosemgrep: yaml.kubernetes.security.allow-privilege-escalation-no-securitycontext.allow-privilege-escalation-no-securitycontext - disposable network lab (see .trivyignore.yaml)
         - name: iperf
-          image: networkstatic/iperf3:latest
+          image: networkstatic/iperf3:latest@sha256:e449b7d4aa1e06076cb7645308bee5e25f7ad430741aa3e3c1fe2c592d6ea2f6
           env:
             - name: NODE_NAME
               valueFrom: { fieldRef: { fieldPath: spec.nodeName } }

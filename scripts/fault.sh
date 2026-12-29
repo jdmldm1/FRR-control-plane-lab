@@ -28,14 +28,17 @@ on_link_ends() {
 cmd=${1:-}
 case "$cmd" in
   down | up)
-    set_link() { docker exec "$(node "$1")" ip link set dev "$2" "$cmd"; echo "$(node "$1") $2 $cmd"; }
+    set_link() {
+      docker exec "$(node "$1")" ip link set dev "$2" "$cmd"
+      echo "$(node "$1") $2 $cmd"
+    }
     on_link_ends "$2" "$3" set_link
     ;;
   delay | loss)
     dev=$(iface "$2" "$(subnet "$2" "$3")")
-    if [ "$cmd" = delay ]; then netem="delay $4 ${5:-}"; else netem="loss $4"; fi
-    docker exec "$(node "$2")" tc qdisc replace dev "$dev" root netem $netem
-    echo "$(node "$2") $dev netem $netem"
+    if [ "$cmd" = delay ]; then netem=(delay "$4" ${5:+"$5"}); else netem=(loss "$4"); fi
+    docker exec "$(node "$2")" tc qdisc replace dev "$dev" root netem "${netem[@]}"
+    echo "$(node "$2") $dev netem ${netem[*]}"
     ;;
   clear)
     reset_link() {

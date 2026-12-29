@@ -1,6 +1,8 @@
+# shellcheck shell=bash
 set -euo pipefail
 export MSYS_NO_PATHCONV=1 # Git Bash on Windows would rewrite /paths
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# shellcheck disable=SC2034 # used by the scripts that source this file
 CLUSTER=frr
 NS=frr-lab
 CONTROL_PLANE_DIR="${CONTROL_PLANE_DIR:-$ROOT/../FRR-control-plane}"
@@ -12,7 +14,9 @@ node() {
     b | B | frr-worker) echo frr-worker ;;
     c | C | frr-worker2) echo frr-worker2 ;;
     d | D | frr-worker3) echo frr-worker3 ;;
-    *) echo "unknown node '$1' (use a, b, c or d)" >&2; return 1 ;;
+    *)
+      echo "unknown node '$1' (use a, b, c or d)" >&2; return 1
+      ;;
   esac
 }
 
@@ -27,9 +31,16 @@ idx() {
 
 subnet() {
   local i j
-  i=$(idx "$1"); j=$(idx "$2")
-  if [ "$i" -gt "$j" ]; then local t=$i; i=$j; j=$t; fi
-  [ "$i" != "$j" ] || { echo "a link needs two different nodes" >&2; return 1; }
+  i=$(idx "$1")
+  j=$(idx "$2")
+  if [ "$i" -gt "$j" ]; then
+    local t=$i
+    i=$j
+    j=$t
+  fi
+  [ "$i" != "$j" ] || {
+    echo "a link needs two different nodes" >&2; return 1
+  }
   echo "$i$j"
 }
 

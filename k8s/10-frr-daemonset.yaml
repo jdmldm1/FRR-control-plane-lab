@@ -10,7 +10,9 @@ spec:
   template:
     metadata:
       labels: { app: frr }
+    # nosemgrep: yaml.kubernetes.security.run-as-non-root.run-as-non-root - disposable network lab (see .trivyignore.yaml)
     spec:
+      # nosemgrep: yaml.kubernetes.security.hostnetwork-pod.hostnetwork-pod - disposable network lab (see .trivyignore.yaml)
       hostNetwork: true
       tolerations:
         - key: node-role.kubernetes.io/control-plane
@@ -18,7 +20,7 @@ spec:
           effect: NoSchedule
       initContainers:
         - name: config
-          image: busybox:1.36
+          image: busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
           command:
             - sh
             - -c
@@ -35,8 +37,10 @@ spec:
             - { name: etc-frr, mountPath: /etc/frr }
       containers:
         - name: frr
-          image: quay.io/frrouting/frr:10.2.1
+          image: quay.io/frrouting/frr:10.2.1@sha256:e47e67bd612030cb1bedee2bde85b73913f2ea021573b749deb21d94940f03c1
+          # nosemgrep: yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation - disposable network lab (see .trivyignore.yaml)
           securityContext:
+            # nosemgrep: yaml.kubernetes.security.privileged-container.privileged-container - disposable network lab (see .trivyignore.yaml)
             privileged: true
           volumeMounts:
             - { name: etc-frr, mountPath: /etc/frr }
@@ -44,6 +48,7 @@ spec:
         - name: agent
           image: frr-control-plane/agent:dev
           imagePullPolicy: Never
+          # nosemgrep: yaml.kubernetes.security.allow-privilege-escalation.allow-privilege-escalation - disposable network lab (see .trivyignore.yaml)
           securityContext:
             runAsUser: 0
           env:
